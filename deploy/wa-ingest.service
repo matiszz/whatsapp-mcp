@@ -1,0 +1,40 @@
+[Unit]
+Description=whatsapp-mcp ingest
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=0
+
+[Service]
+# The user that owns /opt/whatsapp-mcp (and runs `npm run pair`).
+User=ubuntu
+WorkingDirectory=/opt/whatsapp-mcp
+EnvironmentFile=/etc/whatsapp-mcp.env
+ExecStart=/usr/bin/node --max-old-space-size=192 src/ingest.js
+Restart=always
+RestartSec=5
+RestartPreventExitStatus=3
+
+# Sandboxing: read-only system, writes only to the data folder.
+UMask=0077
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/opt/whatsapp-mcp/data
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectKernelLogs=true
+ProtectControlGroups=true
+ProtectClock=true
+ProtectHostname=true
+RestrictSUIDSGID=true
+RestrictRealtime=true
+RestrictNamespaces=true
+LockPersonality=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+SystemCallArchitectures=native
+CapabilityBoundingSet=
+
+[Install]
+WantedBy=multi-user.target

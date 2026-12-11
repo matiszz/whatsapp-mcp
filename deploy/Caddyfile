@@ -1,0 +1,14 @@
+# Set DOMAIN in Caddy's environment, or replace {$DOMAIN} with your hostname.
+# No domain? <ip-with-dashes>.sslip.io works, e.g. 203-0-113-7.sslip.io.
+{$DOMAIN} {
+	encode gzip
+	# Keep tokens (which can sit in the /mcp/<token> path) out of any logs.
+	log {
+		output discard
+	}
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		-Server
+	}
+	reverse_proxy 127.0.0.1:3333
+}

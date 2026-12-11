@@ -1,0 +1,27 @@
+{
+  "name": "whatsapp-mcp",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Archive WhatsApp groups and chats (with voice-note transcripts and image descriptions) and serve them to AI agents over MCP.",
+  "type": "module",
+  "scripts": {
+    "ingest": "node src/ingest.js",
+    "enrich": "node src/enrich.js",
+    "mcp": "node src/mcp.js",
+    "pair": "node --env-file=${ENV_FILE:-/etc/whatsapp-mcp.env} src/pair.js",
+    "check": "node --check src/db.js && node --check src/ingest.js && node --check src/enrich.js && node --check src/mcp.js && node --check src/pair.js",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.19.0",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "baileys": "7.2.0",
+    "better-sqlite3": "^12.11.1",
+    "pino": "^10.4.0",
+    "qrcode-terminal": "^0.12.0",
+    "zod": "^4.6.7"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
