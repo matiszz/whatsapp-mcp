@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "description": "Archive WhatsApp groups and chats (with voice-note transcripts and image descriptions) and serve them to AI agents over MCP.",
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "ingest": "node src/ingest.js",

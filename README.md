@@ -79,3 +79,7 @@ Give each person their own token (`name:token` in `MCP_TOKENS`, generated with `
 - **Keep the phone online** at least every ~14 days, or WhatsApp unlinks the device.
 - **Alerts**: set `ALERT_WEBHOOK_URL` to a Slack-compatible webhook to hear about logouts and disconnections longer than 10 minutes.
 - **Tests**: `npm test`.
+
+## License
+
+[MIT](LICENSE)
