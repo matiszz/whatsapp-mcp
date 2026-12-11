@@ -6,11 +6,12 @@
   "license": "MIT",
   "type": "module",
   "scripts": {
+    "start": "node --env-file-if-exists=.env src/local.js",
     "ingest": "node src/ingest.js",
     "enrich": "node src/enrich.js",
     "mcp": "node src/mcp.js",
     "pair": "node --env-file=${ENV_FILE:-/etc/whatsapp-mcp.env} src/pair.js",
-    "check": "node --check src/db.js && node --check src/ingest.js && node --check src/enrich.js && node --check src/mcp.js && node --check src/pair.js",
+    "check": "node --check src/db.js && node --check src/ingest.js && node --check src/enrich.js && node --check src/mcp.js && node --check src/pair.js && node --check src/local.js",
     "test": "node --test test/*.test.js"
   },
   "dependencies": {
@@ -23,6 +24,6 @@
     "zod": "^4.6.7"
   },
   "engines": {
-    "node": ">=22"
+    "node": ">=22.9"
   }
 }

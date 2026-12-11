@@ -397,9 +397,11 @@ async function connect() {
           safeKv('pairing_code', code)
         }
       } else {
-        if (process.stdout.isTTY) qrcode.generate(qr, { small: true })
         fs.writeFileSync(path.join(DATA_DIR, 'qr.txt'), qr, { mode: 0o600 })
-        console.log('Waiting for pairing: run `npm run pair` to see the QR.')
+        if (process.stdout.isTTY) {
+          qrcode.generate(qr, { small: true })
+          console.log('Scan with the phone: WhatsApp → Settings → Linked devices → Link a device. The QR refreshes every ~20s.')
+        } else console.log('Waiting for pairing: run `npm run pair` to see the QR.')
       }
     }
     if (connection === 'open') {
