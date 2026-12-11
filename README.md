@@ -4,17 +4,16 @@
 
 Link a WhatsApp number the way you'd link WhatsApp Desktop. Every message in its groups and chats is archived, voice notes are transcribed and photos are described. Claude Code, Claude Desktop or any other [MCP](https://modelcontextprotocol.io) client can then read and search all of it.
 
-<!-- demo: docs/demo.png -->
+A client sends feedback in a WhatsApp group: a message, a screenshot and a voice note. You ask Claude to turn it into a Linear issue:
 
-Example:
+<table>
+<tr>
+<td width="32%"><img src="docs/whatsapp-chat.png" alt="A WhatsApp group where a client sends a screenshot of a dashboard, asks to be able to rearrange it, and sends a voice note"></td>
+<td><img src="docs/claude-answer.png" alt="Claude reads the WhatsApp group, including the voice note, and creates a Linear issue for a customizable dashboard layout"></td>
+</tr>
+</table>
 
-```
-> What did the client ask us for in the Acme group this week? Include anything in voice notes.
-
-  1. Move the launch to the 18th (Laura, voice note, Tue)
-  2. Send the signed SOW before Friday (Marc, Wed)
-  3. Fix the price on the invoice photo: €4,200, not €4,800 (Laura, image, Thu)
-```
+Claude read the chat and the voice note (transcribed automatically), and filed the issue with a link back to the messages.
 
 - **Voice notes become text.** Transcribed with OpenAI, Groq or ElevenLabs, so the agent reads them and search finds them.
 - **Photos become text.** Screenshots, invoices and whiteboards are described, with visible text copied out by Claude.
